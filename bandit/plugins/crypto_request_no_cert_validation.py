@@ -56,11 +56,12 @@ from bandit.core import test_properties as test
 def request_with_no_cert_validation(context):
     HTTP_VERBS = {"get", "options", "head", "post", "put", "patch", "delete"}
     HTTPX_ATTRS = {"request", "stream", "Client", "AsyncClient"} | HTTP_VERBS
+    REQUESTS_ATTRS = {"request"} | HTTP_VERBS
     qualname = context.call_function_name_qual.split(".")[0]
 
     if (
         qualname == "requests"
-        and context.call_function_name in HTTP_VERBS
+        and context.call_function_name in REQUESTS_ATTRS
         or qualname == "httpx"
         and context.call_function_name in HTTPX_ATTRS
     ):
